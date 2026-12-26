@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정비法典 매일 실무</title>
+<meta name="claude:search" content="정비法典 매일 실무 구독 안내 페이지. 재건축·재개발·소규모주택정비·노후계획도시 정비사업 실무 쟁점을 평일 하루 1건씩 발행하는 구독 상품의 소개, 발행 견본(조합설립 동의율), 1주차 발행분 5건, 5주 25건 편성표, 구독 신청 안내를 담은 세로형 랜딩 페이지. 미색 바탕에 금색·청록 포인트, 명조 제목.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap">
+
+<!-- ==========================================================
+  이 파일 읽는 법 (대장님용)
+  1) <style> 맨 위 「조절판 ① 색·크기」  : 색, 폭, 글자 크기
+  2) 파일 맨 아래 「조절판 ② 문구·편성표」 : 버튼 문구, 구독 신청 주소, 25건 편성표
+  3) 그 사이 본문                         : 화면에 보이는 글 (견본 1건, 1주차 5건)
+  지금 이 덩어리처럼 화살표 괄호로 감싼 글, 「/* 이런 줄 */」, 「// 이런 줄」은 주석.
+  컴퓨터는 건너뛰고 사람만 읽는 메모라서 지워도 화면은 그대로.
+=========================================================== -->
+
+<style>
+  /* ===== 조절판 ① 색·크기 =====================================
+     여기 값만 바꾸면 페이지 전체가 같이 바뀜. */
+  :root {
+    --bg: #f5f2ea;            /* 바탕색. 밝게 하면 흰 종이 느낌, 어둡게 하면 한지 느낌 */
+    --surface: #ffffff;       /* 카드·표 바탕색 */
+    --surface-2: #efe9db;     /* 표 머리줄·구독 안내 칸 바탕색 */
+    --text: #17202f;          /* 본문 글자색 */
+    --text-muted: #5c6472;    /* 보조 설명 글자색. 진하게 하면 또렷, 연하게 하면 본문이 도드라짐 */
+    --border: #ddd4bf;        /* 선 색 */
+    --accent: #a97c2f;        /* 강조색(금색): 버튼, 法典 글자 */
+    --accent-soft: #f1e6cf;   /* 강조색의 연한 바탕 */
+    --accent-2: #2f5d52;      /* 둘째 강조색(청록): 호수, 조문 번호 */
+    --accent-2-soft: #e5eeea; /* 둘째 강조색의 연한 바탕 */
+    --accent-contrast: #ffffff; /* 강조색 버튼 위 글자색 */
+    --page-width: 920px;      /* 본문 폭. 작게 하면 신문 칼럼처럼 좁게, 크게 하면 넓게 */
+    --body-size: 16px;        /* 기본 글자 크기. 작게 하면 촘촘, 크게 하면 시원 */
+  }
+  /* 레시피(색 묶음 예시) — 위 값을 아래 묶음으로 바꿔 넣으면 분위기 전환
+     · 남색 판 : --accent:#27457a; --accent-soft:#e3e9f4; --accent-2:#8a5a1c; --accent-2-soft:#f3eadb;
+     · 먹색 판 : --accent:#33383f; --accent-soft:#e9e9e6; --accent-2:#8b2f2f; --accent-2-soft:#f3e4e2;
+     · 흰 종이 : --bg:#ffffff; --surface-2:#f4f4f1; --border:#e2e2dc;                                  */
+
+  /* 어두운 화면(다크 모드)용 색. 기기 설정을 따라 자동 전환 */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d1420; --surface: #131b29; --surface-2: #182233;
+      --text: #ecebe4; --text-muted: #9aa3b2; --border: #26314a;
+      --accent: #d1a54c; --accent-soft: #26301f;
+      --accent-2: #6bb0a0; --accent-2-soft: #16261f; --accent-contrast: #10151f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1420; --surface: #131b29; --surface-2: #182233;
+    --text: #ecebe4; --text-muted: #9aa3b2; --border: #26314a;
+    --accent: #d1a54c; --accent-soft: #26301f;
+    --accent-2: #6bb0a0; --accent-2-soft: #16261f; --accent-contrast: #10151f;
+  }
+  /* ===== 조절판 ① 끝. 아래는 배치 규칙 ===== */
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { font-size: var(--body-size); scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
+    word-break: keep-all; overflow-wrap: anywhere; /* 한글 낱말 중간에서 줄이 끊기지 않게 */
+  }
+  ::selection { background: var(--accent-soft); }
+  .wrap { max-width: var(--page-width); margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: "Noto Serif KR", serif; }
+  .mono { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-variant-numeric: tabular-nums; }
+
+  /* 맨 위 상표 줄 */
+  header.top { padding: 22px 0 18px; border-bottom: 1px solid var(--border); }
+  header.top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand .mark { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: 1.35rem; letter-spacing: 0.02em; }
+  .brand .mark .hanja { color: var(--accent); }
+  .brand .tag { font-size: 0.82rem; color: var(--accent-2); font-weight: 700; }
+  header.top nav { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* 첫 화면 */
+  .hero { padding: 60px 0 36px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--accent-2); font-weight: 700; letter-spacing: 0.03em; margin: 0 0 18px; }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent-2); }
+  h1.headline { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.3; margin: 0 0 22px; text-wrap: balance; letter-spacing: -0.01em; }
+  h1.headline .accent { color: var(--accent); }
+  h1.headline .sub { display: block; font-size: 0.5em; font-weight: 700; color: var(--text-muted); margin-top: 12px; letter-spacing: 0; }
+  .lede { max-width: 60ch; color: var(--text-muted); font-size: 1.02rem; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 3px; font-weight: 700; font-size: 0.92rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+  .btn.primary { background: var(--accent); color: var(--accent-contrast); }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .seal { width: 148px; height: 148px; flex: none; display: none; }
+  @media (min-width: 720px) { .seal { display: block; } }
+  .updated-note { margin-top: 16px; font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.76rem; color: var(--text-muted); }
+
+  /* 숫자 4칸 */
+  .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin: 8px 0 52px; }
+  .trust > div { background: var(--surface); padding: 18px 16px; }
+  .trust .num { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-weight: 600; font-size: 1.3rem; color: var(--accent-2); }
+  .trust .lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+  @media (max-width: 640px) { .trust { grid-template-columns: repeat(2, 1fr); } }
+
+  /* 구역 제목 */
+  section.block { padding: 8px 0 48px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 8px; flex-wrap: wrap; }
+  .section-head h2 { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 1.45rem; margin: 0; }
+  .section-head .en { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .section-intro { color: var(--text-muted); max-width: 64ch; margin: 0 0 26px; font-size: 0.95rem; }
+
+  /* 1건 구성 5칸 */
+  .anatomy { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .anatomy > div { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent-2); padding: 14px 14px 16px; }
+  .anatomy .k { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 1rem; }
+  .anatomy .v { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+  .anatomy .n { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.72rem; color: var(--accent-2); }
+  @media (max-width: 760px) { .anatomy { grid-template-columns: repeat(2, 1fr); } }
+
+  /* 발행 견본 1건 */
+  .issue { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px clamp(18px, 4vw, 34px) 26px; }
+  .issue-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+  .chip { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.72rem; padding: 3px 8px; border-radius: 3px; background: var(--accent-2-soft); color: var(--accent-2); }
+  .chip.gold { background: var(--accent-soft); color: var(--accent); }
+  .issue h3 { font-family: "Noto Serif KR", serif; font-size: 1.28rem; line-height: 1.4; margin: 0 0 18px; }
+  .qa { display: grid; grid-template-columns: 72px 1fr; gap: 6px 14px; margin: 0 0 20px; font-size: 0.95rem; }
+  .qa dt { font-weight: 700; color: var(--accent-2); }
+  .qa dd { margin: 0; }
+  .qa dd.answer { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 14px; }
+  .table-scroll { overflow-x: auto; margin: 0 0 20px; }
+  table.law { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 560px; }
+  table.law th, table.law td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  table.law thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+  table.law tbody th { background: var(--accent-2-soft); color: var(--accent-2); font-weight: 700; white-space: nowrap; }
+  table.law td.ref { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; }
+  .issue h4 { font-size: 0.95rem; margin: 0 0 10px; }
+  ol.checks { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: c; display: grid; gap: 8px; }
+  ol.checks li { counter-increment: c; display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 0.92rem; }
+  ol.checks li::before { content: counter(c); font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.74rem; font-weight: 600; width: 22px; height: 22px; display: grid; place-items: center; background: var(--accent-2); color: var(--surface); border-radius: 2px; margin-top: 2px; }
+  ol.checks .ref { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.76rem; color: var(--text-muted); }
+  .next { border-top: 1px dashed var(--border); padding-top: 14px; font-size: 0.9rem; color: var(--text-muted); }
+  .next b { color: var(--text); }
+
+  /* 1주차 5건 목록, 편성표 */
+  .week-list { border-top: 1px solid var(--border); }
+  .row { display: grid; grid-template-columns: 74px 44px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px dashed var(--border); align-items: baseline; }
+  .row .no { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 0.82rem; color: var(--accent-2); }
+  .row .day { font-size: 0.82rem; color: var(--text-muted); }
+  .row .t { font-weight: 700; font-size: 0.98rem; margin: 0 0 4px; }
+  .row .s { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+  .week-head { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: end; padding: 24px 0 8px; }
+  .week-num { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: 1.8rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--accent); }
+  .week-title { font-weight: 700; font-size: 1.02rem; }
+  .week-title small { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.8rem; margin-top: 2px; }
+  .sched .row { grid-template-columns: 74px 44px 1fr; padding: 10px 0; }
+  .sched .row .t { font-weight: 500; font-size: 0.93rem; margin: 0; }
+  .sched .row.done .no::after { content: " ●"; color: var(--accent); } /* ● = 발행 완료 표시 */
+
+  /* 구독 안내 */
+  .band { margin: 12px 0 60px; padding: 36px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; }
+  @media (max-width: 720px) { .band { grid-template-columns: 1fr; padding: 24px; } }
+  .band h3 { font-family: "Noto Serif KR", serif; font-size: 1.3rem; margin: 0 0 14px; }
+  .band ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .band li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 0.92rem; }
+  .band li b { color: var(--accent-2); font-weight: 700; }
+  .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-self: start; }
+  .price-card .p-label { font-size: 0.8rem; color: var(--text-muted); }
+  .price-card .p-value { font-family: "Noto Serif KR", serif; font-size: 1.3rem; font-weight: 700; }
+  .price-card .p-note { font-size: 0.8rem; color: var(--text-muted); }
+
+  footer { border-top: 1px solid var(--border); padding: 30px 0 60px; color: var(--text-muted); font-size: 0.8rem; }
+  footer table { border-collapse: collapse; margin: 0 0 16px; font-size: 0.78rem; }
+  footer td { padding: 3px 18px 3px 0; vertical-align: top; }
+  footer td.mono { white-space: nowrap; }
+  footer .disclaimer { max-width: 74ch; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">정비<span class="hanja">法典</span></span>
+      <span class="tag">매일 실무</span>
+    </div>
+    <nav>JL 정비사업 실무 구독 · 평일 1건 발행</nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">평일 1건 · A4 1쪽 · 근거 조문 표기</p>
+      <h1 class="headline">정비사업 <span class="accent">매일 실무</span>
+        <span class="sub">쟁점 1건 · 결론 · 근거 조문 · 점검 항목 · 다음 조치</span>
+      </h1>
+      <p class="lede">
+        재건축 · 재개발 · 소규모주택정비 · 노후계획도시 정비사업 실무 쟁점을 평일 하루 1건 발행.
+        조합 임원 · 추진위원회 · 시행사 실무자 대상. 사업 진행 순서에 맞춘 5주 25건 편성.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary js-subscribe" href="#subscribe">구독 신청</a>
+        <a class="btn ghost" href="#sample">발행 견본 보기</a>
+      </div>
+      <p class="updated-note">법령 확인 기준일 <span class="js-basis">2026.12.26.</span> — 국가법령정보센터(law.go.kr) 현행 조문 대조</p>
+    </div>
+    <svg class="seal" viewBox="0 0 148 148" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정비법전 인장">
+      <circle cx="74" cy="74" r="70" stroke="var(--accent)" stroke-width="2"/>
+      <circle cx="74" cy="74" r="58" stroke="var(--accent)" stroke-width="1"/>
+      <text x="74" y="65" text-anchor="middle" font-family="Noto Serif KR, serif" font-weight="900" font-size="30" fill="var(--accent)">整備</text>
+      <text x="74" y="96" text-anchor="middle" font-family="Noto Serif KR, serif" font-weight="700" font-size="15" fill="var(--accent-2)">法典</text>
+    </svg>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="trust">
+    <div><div class="num">5건</div><div class="lbl">주간 발행 (월~금)</div></div>
+    <div><div class="num">1쪽</div><div class="lbl">1건 분량 (A4)</div></div>
+    <div><div class="num">25건</div><div class="lbl">5주 편성 · 사업 진행 순서</div></div>
+    <div><div class="num">5개</div><div class="lbl">대조 법령 (법률 4 · 시행령 1)</div></div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="section-head"><h2>1건 구성 — 다섯 칸</h2><span class="en">Format</span></div>
+    <p class="section-intro">매 호 같은 순서. 회의 자료 · 안건 검토서에 옮겨 쓰기 쉬운 개조식 문장.</p>
+    <div class="anatomy">
+      <div><div class="n">01</div><div class="k">쟁점</div><div class="v">오늘 확인할 질문 1개</div></div>
+      <div><div class="n">02</div><div class="k">결론</div><div class="v">조문에 따른 답 2~3줄</div></div>
+      <div><div class="n">03</div><div class="k">근거 조문</div><div class="v">법령명 · 조 · 항 · 호 표기, 대조표</div></div>
+      <div><div class="n">04</div><div class="k">점검 항목</div><div class="v">서류 · 기한 · 정족수 확인 5개 안팎</div></div>
+      <div><div class="n">05</div><div class="k">다음 조치</div><div class="v">담당자가 이어서 할 일</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 발행 견본 1건 (제003호 전문) ===== -->
+<section class="block" id="sample">
+  <div class="wrap">
+    <div class="section-head"><h2>발행 견본 — 제003호 전문</h2><span class="en">Sample Issue</span></div>
+    <p class="section-intro">1주차 수요일 발행분. 구독자 수신 내용과 동일.</p>
+
+    <article class="issue">
+      <p class="issue-meta">
+        <span class="chip gold">제003호</span><span class="chip">1주차 · 수</span><span class="chip">진입 단계</span>
+      </p>
+      <h3>조합설립 동의율 — 재건축 100분의 70 · 재개발 4분의 3 · 소규모주택정비 유형별 기준</h3>
+
+      <dl class="qa">
+        <dt>쟁점</dt>
+        <dd>사업방식별 조합설립 동의율과 동의서 효력 요건</dd>
+        <dt>결론</dt>
+        <dd class="answer">재건축: 전체 구분소유자 100분의 70 이상 + 토지면적 100분의 70 이상 + 각 동별 과반수.
+          재개발: 토지등소유자 4분의 3 이상 + 토지면적 2분의 1 이상.
+          동의서는 시장·군수등의 검인 또는 확인을 받은 양식만 유효.</dd>
+      </dl>
+
+      <div class="table-scroll">
+      <table class="law">
+        <thead><tr><th>구분</th><th>동의 요건</th><th>근거 조문</th></tr></thead>
+        <tbody>
+          <tr><th>추진위원회 구성</th><td>토지등소유자 과반수</td><td class="ref">도시정비법 §31①</td></tr>
+          <tr><th>재건축 조합설립</th><td>각 동별 구분소유자 과반수(복리시설은 시행령 요건 해당 시 3분의 1 이상, 구분소유자 5 이하인 동 제외) + 전체 구분소유자 100분의 70 이상 + 토지면적 100분의 70 이상</td><td class="ref">도시정비법 §35③</td></tr>
+          <tr><th>재건축 · 주택단지 외 지역 포함</th><td>해당 지역 토지 또는 건축물 소유자 4분의 3 이상 + 토지면적 3분의 2 이상</td><td class="ref">도시정비법 §35④</td></tr>
+          <tr><th>재개발 조합설립</th><td>토지등소유자 4분의 3 이상 + 토지면적 2분의 1 이상</td><td class="ref">도시정비법 §35②</td></tr>
+          <tr><th>가로주택정비</th><td>토지등소유자 4분의 3 이상 + 토지면적 3분의 2 이상 (공동주택은 각 동별 과반수 요건 추가)</td><td class="ref">소규모주택정비법 §23①</td></tr>
+          <tr><th>소규모재건축</th><td>각 동별 구분소유자 과반수 + 전체 구분소유자 10분의 7 이상 + 토지면적 10분의 7 이상</td><td class="ref">소규모주택정비법 §23②</td></tr>
+          <tr><th>소규모재개발</th><td>토지등소유자 4분의 3 이상 + 토지면적 3분의 2 이상</td><td class="ref">소규모주택정비법 §23④</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h4>점검 항목</h4>
+      <ol class="checks">
+        <li><span>동의서 양식 — 시장·군수등의 검인 또는 확인을 받은 동의서 사용. 검인 · 확인 없는 동의서는 효력 없음 <span class="ref">도시정비법 §36③</span></span></li>
+        <li><span>서면동의서 — 성명 기재 + 지장 날인 + 신분증명서 사본 첨부. 전자서명동의서 제출 가능 <span class="ref">§36①</span></span></li>
+        <li><span>동의자 수 산정 — 공유자는 대표 1인, 여러 필지 · 건축물 소유자도 1인으로 산정 <span class="ref">시행령 §33①</span></span></li>
+        <li><span>철회 기한 — 인·허가 신청 전. 조합설립 동의는 최초 동의일부터 30일, 창립총회 후 철회 불가 <span class="ref">시행령 §33②</span></span></li>
+        <li><span>추진위원회 구성 동의자 — 조합설립 동의로 간주. 반대 의사표시 기한은 조합설립인가 신청 전 <span class="ref">§31③</span></span></li>
+      </ol>
+
+      <p class="next"><b>다음 조치</b> — 등기사항증명서 · 대장 기준 소유자 명부 작성, 동별 · 전체 · 토지면적 세 갈래 집계표 준비. 제004호: 구역 지정 효과 대조.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 1주차 5건 요약 ===== -->
+<section class="block">
+  <div class="wrap">
+    <div class="section-head"><h2>1주차 발행분 — 진입 단계 5건</h2><span class="en">Week 1</span></div>
+    <p class="section-intro">사업방식 선택부터 구역 지정 직후 기한 관리. 전문은 주간 묶음 PDF 수록.</p>
+    <div class="week-list">
+      <div class="row"><span class="no">제001호</span><span class="day">월</span><div>
+        <p class="t">사업방식 선택 — 재건축 · 재개발 · 소규모주택정비 · 노후계획도시 근거 법령 대조</p>
+        <p class="s">대상 지역 정의 4종 대조표, 방식 선택 점검 5항목</p></div></div>
+      <div class="row"><span class="no">제002호</span><span class="day">화</span><div>
+        <p class="t">재건축진단 — 실시 기한 · 요청 요건 · 노후계획도시 특례</p>
+        <p class="s">실시 기한: 사업시행계획인가 전. 요청: 소유자 10분의 1 이상 동의 또는 추진위원회 · 사업시행자</p></div></div>
+      <div class="row"><span class="no">제003호</span><span class="day">수</span><div>
+        <p class="t">조합설립 동의율 — 재건축 100분의 70 · 재개발 4분의 3 · 소규모주택정비 유형별 기준</p>
+        <p class="s">위 견본 전문</p></div></div>
+      <div class="row"><span class="no">제004호</span><span class="day">목</span><div>
+        <p class="t">구역 지정 — 정비구역 · 특별정비구역 · 재정비촉진지구 지정 효과 대조</p>
+        <p class="s">지정권자 · 심의 · 건축규제 완화 특례 · 구역 구성 대조표</p></div></div>
+      <div class="row"><span class="no">제005호</span><span class="day">금</span><div>
+        <p class="t">구역 지정 후 관리 — 해제 기한 · 행위 제한 · 추진위원회 재승인</p>
+        <p class="s">지정 · 고시일 기준 2년 · 3년 · 5년 기한표, 허가 대상 행위 6종</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5주 편성표: 아래 조절판 ②의 schedule 내용이 여기에 그려짐 ===== -->
+<section class="block" id="schedule">
+  <div class="wrap">
+    <div class="section-head"><h2>5주 편성표 — 25건</h2><span class="en">Schedule</span></div>
+    <p class="section-intro">사업 진행 순서 편성: 진입 → 추진 조직 → 협력업체 계약 → 사업시행 · 비용 → 개정 동향. ● 표시 = 발행 완료.</p>
+    <div class="sched" id="sched"></div>
+    <noscript><p class="section-intro">편성표 표시에는 스크립트 실행 필요.</p></noscript>
+  </div>
+</section>
+
+<div class="wrap" id="subscribe">
+  <div class="band">
+    <div>
+      <h3>구독 안내 — 발행 방식 · 제공 자료</h3>
+      <ul>
+        <li><b>발행</b><span class="js-days">평일(월~금) 하루 1건</span></li>
+        <li><b>분량</b><span>1건 A4 1쪽, 쟁점 · 결론 · 근거 조문 · 점검 항목 · 다음 조치</span></li>
+        <li><b>주간 묶음</b><span>한 주 5건 PDF 1부</span></li>
+        <li><b>개정 반영</b><span>법령 · 고시 개정 시 해당 호 수정본 재발행</span></li>
+        <li><b>표기</b><span>모든 호에 법령명 · 조문 번호 · 확인 기준일 기재</span></li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <span class="p-label">구독 신청</span>
+      <span class="p-value">정비法典 매일 실무</span>
+      <span class="p-note js-subnote">평일 1건 발행 · 주간 묶음 PDF 제공</span>
+      <a class="btn primary js-subscribe" href="#subscribe">구독 신청</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <table>
+      <tr><td>도시 및 주거환경정비법</td><td class="mono">시행 2026.7.1. · 법률 제21447호</td></tr>
+      <tr><td>도시 및 주거환경정비법 시행령</td><td class="mono">시행 2026.7.1. · 대통령령 제36424호</td></tr>
+      <tr><td>빈집 및 소규모주택 정비에 관한 특례법</td><td class="mono">시행 2026.7.1. · 법률 제21447호</td></tr>
+      <tr><td>노후계획도시 정비 및 지원에 관한 특별법</td><td class="mono">시행 2026.8.4. · 법률 제21322호</td></tr>
+      <tr><td>도시재정비 촉진을 위한 특별법</td><td class="mono">시행 2026.7.1. · 법률 제21447호</td></tr>
+    </table>
+    <p class="disclaimer">
+      수록 조문은 위 시행본을 <span class="js-basis">2026.12.26.</span> 국가법령정보센터에서 대조한 내용. 일반 정보 제공 목적이며 개별 사건에 대한 법률 자문 대체 불가.
+      구역별 조례 · 정관 · 운영규정에 따라 요건 차이 가능, 적용 전 현행 조문 재확인 필요.
+    </p>
+    <p class="mono">정비法典 매일 실무 · JL 정비사업 실무 구독</p>
+  </div>
+</footer>
+
+<script>
+/* ===== 조절판 ② 문구·편성표 =====================================
+   따옴표 안 글자만 바꾸면 화면에 반영.
+   · subscribeUrl : 구독 신청 받을 주소(구글 폼 등). 비워 두면 버튼이 「구독 안내」 칸으로 이동,
+                    안내 칸에 「신청 접수 준비 중」 표시.
+   · subscribeLabel : 구독 버튼 글자
+   · days : 발행 요일 안내 문구
+   · basisDate : 법령 확인 기준일 (첫 화면과 맨 아래 두 곳에 표시)
+   · published : 발행을 마친 마지막 호 번호. 5로 두면 제001~005호에 「발행」 표시.
+                 작게 하면 발행 표시가 줄고, 크게 하면 늘어남.
+   · schedule : 5주 편성표. 한 줄이 1건. 제목을 고치거나 줄을 더하면 표가 바뀜.          */
+const 조절판 = {
+  subscribeUrl: "",
+  subscribeLabel: "구독 신청",
+  days: "평일(월~금) 하루 1건",
+  basisDate: "2026.12.26.",
+  published: 5,
+  schedule: [
+    { week: "Ⅰ", title: "진입 단계 — 사업방식 · 구역 지정", items: [
+      "사업방식 선택 — 재건축 · 재개발 · 소규모주택정비 · 노후계획도시 근거 법령 대조",
+      "재건축진단 — 실시 기한 · 요청 요건 · 노후계획도시 특례",
+      "조합설립 동의율 — 재건축 100분의 70 · 재개발 4분의 3 · 소규모주택정비 유형별 기준",
+      "구역 지정 — 정비구역 · 특별정비구역 · 재정비촉진지구 지정 효과 대조",
+      "구역 지정 후 관리 — 해제 기한 · 행위 제한 · 추진위원회 재승인" ] },
+    { week: "Ⅱ", title: "추진 조직 단계 — 추진위원회 · 조합", items: [
+      "추진위원회 구성 — 토지등소유자 과반수 동의 · 승인 신청 서류",
+      "추진위원회 업무 범위 — 운영규정 · 협력업체 선정 한계",
+      "조합 전환 — 추진위원회 권리 · 의무 포괄승계 범위",
+      "임원 해임 — 발의 요건 · 총회 정족수 · 직무대행",
+      "총회 의결 — 직접 출석 요건 · 서면결의서 · 전자적 방법" ] },
+    { week: "Ⅲ", title: "협력업체 계약 단계", items: [
+      "계약 방법 — 일반경쟁 원칙 · 지명경쟁 · 수의계약 요건",
+      "전자조달시스템 — 사용 대상 계약 · 입찰 공고 기재사항",
+      "정비사업전문관리업자 · 설계자 선정 — 입찰 절차 · 총회 의결",
+      "시공자 선정 — 경쟁입찰 · 2회 유찰 후 수의계약 · 합동설명회",
+      "소규모주택정비 시공자 선정 — 선정기준 고시 · 수의계약 허용 범위" ] },
+    { week: "Ⅳ", title: "사업시행 · 비용 단계", items: [
+      "사업시행계획인가 — 신청 서류 · 총회 의결 · 통합심의",
+      "서울특별시 조례 — 임대주택 건립비율 등 조례 위임 사항",
+      "공사비 검증 요청 — 조합원 5분의 1 요청 · 증액 비율 기준",
+      "공사비 검증 절차 — 한국부동산원 접수 · 제출 서류 · 검증 결과 활용",
+      "분담금 변경 — 관리처분계획 변경 · 총회 의결 · 통지" ] },
+    { week: "Ⅴ", title: "개정 동향", items: [
+      "2024.12.3. 개정 — 재건축진단 · 정비구역 지정 전 추진위원회 · 전자서명동의서",
+      "2025.1.31. 개정 — 재건축 조합설립 동의율 100분의 70 · 복리시설 동의 요건",
+      "소규모주택정비법 2025.8.26. 개정 — 조합설립 동의 요건 변경 사항",
+      "국회 계류 도시정비법 개정안 — 공사비 변동 기준 계약서 기재 · 검증 결과 총회 공개",
+      "현행 법령 확인 방법 — 국가법령정보센터 연혁 · 시행일 · 타법개정 구분" ] }
+  ]
+};
+/* ===== 조절판 ② 끝. 아래는 조절판 내용을 화면에 옮겨 그리는 부분 ===== */
+
+// (1) 편성표 그리기: schedule 을 한 주씩, 한 건씩 꺼내 줄을 만든다
+const dayNames = ["월", "화", "수", "목", "금"];
+const sched = document.getElementById("sched");
+let no = 0; // 호 번호. 한 건 그릴 때마다 1씩 늘어남
+for (const w of 조절판.schedule) {
+  const head = document.createElement("div");
+  head.className = "week-head";
+  head.innerHTML = '<div class="week-num"></div><div class="week-title"></div>';
+  head.children[0].textContent = w.week;
+  head.children[1].textContent = w.title;
+  sched.appendChild(head);
+  const list = document.createElement("div");
+  list.className = "week-list";
+  w.items.forEach((title, i) => {
+    no += 1;
+    const row = document.createElement("div");
+    row.className = "row" + (no <= 조절판.published ? " done" : "");
+    row.innerHTML = '<span class="no"></span><span class="day"></span><div><p class="t"></p></div>';
+    row.querySelector(".no").textContent = "제" + String(no).padStart(3, "0") + "호";
+    row.querySelector(".day").textContent = dayNames[i % 5];
+    row.querySelector(".t").textContent = title;
+    list.appendChild(row);
+  });
+  sched.appendChild(list);
+}
+
+// (2) 구독 버튼: 주소가 있으면 그 주소로, 없으면 구독 안내 칸으로
+for (const a of document.querySelectorAll(".js-subscribe")) {
+  a.textContent = 조절판.subscribeLabel;
+  if (조절판.subscribeUrl) a.href = 조절판.subscribeUrl;
+}
+if (!조절판.subscribeUrl) {
+  document.querySelector(".js-subnote").textContent = "신청 접수 준비 중";
+}
+
+// (3) 발행 요일, 기준일 문구 넣기
+document.querySelector(".js-days").textContent = 조절판.days;
+for (const el of document.querySelectorAll(".js-basis")) el.textContent = 조절판.basisDate;
+</script>
+</body>
+</html>
