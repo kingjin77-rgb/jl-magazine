@@ -13,91 +13,91 @@
 =========================================================== -->
 
 <style>
-  /* ===== 조절판: 색·글자 크기 ===================================== */
+  /* ===== 조절판: 색·글자 크기 =====================================
+     구독 안내 페이지(index.html)와 같은 색. 여기 값만 바꾸면 8쪽 전체가 같이 바뀜. */
   :root {
     --paper: #ffffff;         /* 종이색 */
-    --text: #17202f;          /* 본문 글자색 */
-    --muted: #5c6472;         /* 보조 글자색 */
-    --border: #d9cfb8;        /* 선 색 */
-    --tint: #f3eee2;          /* 표 머리줄 바탕 */
-    --accent: #a97c2f;        /* 강조색(금색) */
-    --accent-soft: #f4ead5;   /* 결론 칸 바탕 */
-    --accent-2: #2f5d52;      /* 둘째 강조색(청록) */
-    --accent-2-soft: #e5eeea; /* 표 왼쪽 머리칸 바탕 */
+    --text: #17202f;          /* 본문 글자색(먹색) */
+    --text-2: #414b5c;        /* 설명 글자색 */
+    --muted: #636b79;         /* 가장 옅은 글자색: 호수, 요일, 조문 번호 */
+    --line: rgba(23, 32, 47, 0.18); /* 선 색. 끝 숫자를 키우면 선이 진해짐 */
+    --accent: #8a6320;        /* 강조색(금색): 法典 글자, 결론 칸 세로줄, 인장, 「발행」 표시 */
+    --accent-soft: #f4ecd9;   /* 결론 칸 바탕 */
+    --ink: #2f5d52;           /* 구성 이름표 색(청록): 쟁점·결론·근거 조문·점검 항목 */
     --base: 9.6pt;            /* 본문 글자 크기. 작게 하면 한 쪽에 더 많이, 크게 하면 읽기 편함(쪽 넘침 확인) */
   }
-  /* 레시피: 큰 글자 판 --base: 10.4pt (점검 항목 1개 줄이기) / 흑백 인쇄 판 --accent:#333; --accent-2:#333; --accent-soft:#eee; --accent-2-soft:#eee; */
+  /* 레시피: 큰 글자 판 --base: 10.4pt (점검 항목 1개 줄이기)
+             흑백 인쇄 판 --accent:#333; --ink:#333; --accent-soft:#eee;
+             남색 판 --accent:#27457a; --accent-soft:#e6ebf5; --ink:#7a5416; */
   /* ===== 조절판 끝 ===== */
 
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--paper); }
-  body { font-family: "Noto Sans KR", sans-serif; font-size: var(--base); line-height: 1.6; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: keep-all; overflow-wrap: anywhere; }
-  .serif { font-family: "Noto Serif KR", serif; }
-  .mono { font-family: "Roboto Mono", "Noto Sans KR", monospace; }
+  body { font-family: "Noto Sans KR", sans-serif; font-size: var(--base); line-height: 1.6; color: var(--text); font-variant-numeric: tabular-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: keep-all; overflow-wrap: anywhere; }
 
   /* 종이 1쪽 */
   .page { width: 210mm; height: 297mm; padding: 20mm 17mm 16mm; position: relative; page-break-after: always; break-after: page; overflow: hidden; display: flex; flex-direction: column; }
   .page:last-child { page-break-after: auto; break-after: auto; }
-  .foot { margin-top: auto; padding-top: 4mm; border-top: 0.3mm solid var(--border); display: flex; justify-content: space-between; font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 7pt; color: var(--muted); }
+  .foot { margin-top: auto; padding-top: 4mm; border-top: 0.25mm solid var(--line); display: flex; justify-content: space-between; font-size: 7.4pt; color: var(--muted); }
 
   /* 표지 */
   .cover { justify-content: space-between; padding: 30mm 22mm 22mm; }
-  .cover .brand { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: 15pt; }
+  .cover .brand { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 15pt; }
   .cover .brand span { color: var(--accent); }
-  .cover h1 { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: 38pt; line-height: 1.25; margin: 0 0 8mm; letter-spacing: -0.01em; }
+  .cover h1 { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 38pt; line-height: 1.25; margin: 0 0 8mm; letter-spacing: -0.02em; }
   .cover h1 em { font-style: normal; color: var(--accent); }
-  .cover .vol { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 15pt; margin: 0 0 3mm; }
-  .cover .range { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 10pt; color: var(--accent-2); }
-  .cover ul { list-style: none; margin: 10mm 0 0; padding: 0; border-top: 0.3mm solid var(--border); }
-  .cover li { display: grid; grid-template-columns: 20mm 10mm 1fr; padding: 2.6mm 0; border-bottom: 0.3mm dashed var(--border); font-size: 10pt; }
-  .cover li .n { font-family: "Roboto Mono", "Noto Sans KR", monospace; color: var(--accent-2); font-size: 9pt; }
-  .cover li .d { color: var(--muted); }
+  .cover .vol { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 15pt; margin: 0 0 2mm; }
+  .cover .range { font-size: 10pt; color: var(--text-2); margin: 0; }
+  .cover ul { list-style: none; margin: 10mm 0 0; padding: 0; border-top: 0.25mm solid var(--line); }
+  .cover li { display: grid; grid-template-columns: 20mm 10mm 1fr; padding: 2.6mm 0; border-bottom: 0.25mm solid var(--line); font-size: 10pt; align-items: baseline; }
+  .cover li .n, .cover li .d { color: var(--muted); font-size: 9pt; }
   .cover .bottom { display: flex; justify-content: space-between; align-items: flex-end; }
-  .cover .bottom p { margin: 0; font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 8pt; color: var(--muted); line-height: 1.7; }
-  .seal { width: 30mm; height: 30mm; }
+  .cover .bottom p { margin: 0; font-size: 8pt; color: var(--muted); line-height: 1.7; }
+  .seal { width: 28mm; height: 28mm; color: var(--accent); transform: rotate(-7deg); } /* 인장 */
 
-  /* 쪽 머리 */
-  .kicker { display: flex; gap: 2mm; align-items: center; margin: 0 0 4mm; }
-  .chip { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 7.6pt; padding: 0.8mm 2.2mm; background: var(--accent-2-soft); color: var(--accent-2); }
-  .chip.gold { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  h2 { font-family: "Noto Serif KR", serif; font-weight: 900; font-size: 17pt; line-height: 1.38; margin: 0 0 6mm; letter-spacing: -0.01em; }
-  h3 { font-size: 10pt; margin: 5mm 0 2.4mm; padding-left: 2.4mm; border-left: 1mm solid var(--accent-2); line-height: 1.3; }
+  /* 쪽 머리: 호수 · 요일 · 단계 한 줄, 그 아래 제목 */
+  .meta { font-size: 8pt; color: var(--muted); margin: 0 0 2mm; }
+  h2 { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 17pt; line-height: 1.4; margin: 0 0 6mm; letter-spacing: -0.01em; text-wrap: balance; }
+  h3 { font-size: 9pt; font-weight: 700; color: var(--ink); margin: 5mm 0 2.4mm; line-height: 1.3; } /* 구성 이름표 */
 
   /* 쟁점 · 결론 */
-  dl.qa { display: grid; grid-template-columns: 14mm 1fr; gap: 2mm 4mm; margin: 0; }
-  dl.qa dt { font-weight: 700; color: var(--accent-2); }
+  dl.qa { display: grid; grid-template-columns: 14mm 1fr; gap: 2.4mm 4mm; margin: 0; }
+  dl.qa dt { font-size: 9pt; font-weight: 700; color: var(--ink); }
   dl.qa dd { margin: 0; }
-  dl.qa dd.answer { background: var(--accent-soft); border-left: 1mm solid var(--accent); padding: 2.6mm 4mm; }
+  dl.qa dd.answer { background: var(--accent-soft); border-left: 0.8mm solid var(--accent); border-radius: 0 1mm 1mm 0; padding: 2.6mm 4mm; }
 
-  /* 표 */
+  /* 표: 가로 실선만. 칸 바탕색 없음 */
   table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.5; }
-  th, td { border: 0.25mm solid var(--border); padding: 1.8mm 2.4mm; text-align: left; vertical-align: top; }
-  thead th { background: var(--tint); font-weight: 700; }
-  tbody th { background: var(--accent-2-soft); color: var(--accent-2); font-weight: 700; white-space: nowrap; }
-  td.ref, .ref { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 7.4pt; color: var(--muted); }
+  th, td { padding: 1.8mm 3.2mm 1.8mm 0; text-align: left; vertical-align: top; border-bottom: 0.25mm solid var(--line); }
+  th:last-child, td:last-child { padding-right: 0; }
+  thead th { font-size: 7.8pt; font-weight: 400; color: var(--muted); padding-top: 0; }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td.ref, .ref { font-size: 7.6pt; color: var(--muted); }
   td.ref { white-space: nowrap; }
 
-  /* 점검 항목 */
-  ol.checks { margin: 0; padding: 0; list-style: none; counter-reset: c; }
-  ol.checks li { counter-increment: c; display: grid; grid-template-columns: 6mm 1fr; gap: 2.4mm; margin-bottom: 1.9mm; }
-  ol.checks li::before { content: counter(c); font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 7.4pt; font-weight: 600; width: 5mm; height: 5mm; display: grid; place-items: center; background: var(--accent-2); color: #fff; margin-top: 0.5mm; }
-  .next { margin: 4mm 0 0; padding-top: 3mm; border-top: 0.3mm dashed var(--border); color: var(--muted); }
-  .next b { color: var(--text); }
+  /* 점검 항목: 네모 칸 점검표 */
+  ol.checks { margin: 0; padding: 0; list-style: none; }
+  ol.checks li { display: grid; grid-template-columns: 3.2mm 1fr; gap: 2.6mm; margin-bottom: 1.9mm; }
+  ol.checks li::before { content: ""; width: 3mm; height: 3mm; border: 0.3mm solid var(--muted); border-radius: 0.5mm; margin-top: 1.15mm; }
+  .next { margin: 4mm 0 0; padding-top: 3mm; border-top: 0.25mm solid var(--line); color: var(--text-2); }
+  .next b { color: var(--ink); }
 
   /* 편성표 */
-  .sched h3 { margin: 3.4mm 0 1.8mm; }
   .sched h2 { margin-bottom: 3mm; }
-  .sched table td { padding: 1mm 2.4mm; }
-  .sched td.n { font-family: "Roboto Mono", "Noto Sans KR", monospace; font-size: 7.6pt; color: var(--accent-2); width: 17mm; white-space: nowrap; }
-  .sched td.d { width: 9mm; color: var(--muted); }
-  .sched tr.done td.n::after { content: " ●"; color: var(--accent); }
+  .sched h3 { font-size: 9.6pt; color: var(--text); margin: 3.4mm 0 0.6mm; }
+  .sched table td { padding: 1.15mm 3.2mm 1.15mm 0; }
+  .sched td.n { font-size: 7.8pt; color: var(--muted); width: 17mm; white-space: nowrap; }
+  .sched td.d { font-size: 7.8pt; width: 8mm; color: var(--muted); }
+  .sched td:last-child { position: relative; padding-right: 12mm; }
+  .sched tr.done td:last-child::after { content: "발행"; position: absolute; right: 0; top: 1.15mm; font-size: 7.8pt; font-weight: 700; color: var(--accent); } /* 발행을 마친 호 표시 */
 
   /* 구독 안내 */
   .info dl { display: grid; grid-template-columns: 26mm 1fr; gap: 2.4mm 4mm; margin: 0; }
-  .info dt { font-weight: 700; color: var(--accent-2); }
+  .info dt { font-weight: 700; }
   .info dd { margin: 0; }
-  .note { font-size: 8.4pt; color: var(--muted); margin: 3mm 0 0; }
+  .note { font-size: 8.4pt; color: var(--text-2); margin: 0; }
 </style>
 </head>
 <body>
@@ -120,17 +120,17 @@
   <div class="bottom">
     <p>법령 확인 기준일 2026.12.26.<br>국가법령정보센터(law.go.kr) 현행 조문 대조<br>JL 정비사업 실무 구독</p>
     <svg class="seal" viewBox="0 0 148 148" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="74" cy="74" r="70" stroke="#a97c2f" stroke-width="2"/>
-      <circle cx="74" cy="74" r="58" stroke="#a97c2f" stroke-width="1"/>
-      <text x="74" y="65" text-anchor="middle" font-family="Noto Serif KR, serif" font-weight="900" font-size="30" fill="#a97c2f">整備</text>
-      <text x="74" y="96" text-anchor="middle" font-family="Noto Serif KR, serif" font-weight="700" font-size="15" fill="#2f5d52">法典</text>
+      <circle cx="74" cy="74" r="70" stroke="currentColor" stroke-width="3"/>
+      <circle cx="74" cy="74" r="59" stroke="currentColor" stroke-width="1.5"/>
+      <text x="74" y="68" text-anchor="middle" font-family="Noto Serif KR, serif" font-weight="700" font-size="32" fill="currentColor">整備</text>
+      <text x="74" y="102" text-anchor="middle" font-family="Noto Serif KR, serif" font-weight="700" font-size="24" fill="currentColor">法典</text>
     </svg>
   </div>
 </section>
 
 <!-- ================= 편성표 ================= -->
 <section class="page sched">
-  <p class="kicker"><span class="chip gold">편성표</span><span class="chip">5주 25건 · ● 발행 완료</span></p>
+  <p class="meta">5주 25건 · 1주차 5건 발행 완료</p>
   <h2>5주 편성표 — 사업 진행 순서 25건</h2>
 
   <h3>Ⅰ 진입 단계 — 사업방식 · 구역 지정</h3>
@@ -183,7 +183,7 @@
 
 <!-- ================= 제001호 ================= -->
 <section class="page">
-  <p class="kicker"><span class="chip gold">제001호</span><span class="chip">1주차 · 월</span><span class="chip">진입 단계</span></p>
+  <p class="meta">제001호 · 1주차 월요일 · 진입 단계</p>
   <h2>사업방식 선택 — 재건축 · 재개발 · 소규모주택정비 · 노후계획도시 근거 법령 대조</h2>
   <dl class="qa">
     <dt>쟁점</dt><dd>우리 구역에 적용할 사업방식과 근거 법령</dd>
@@ -216,7 +216,7 @@
 
 <!-- ================= 제002호 ================= -->
 <section class="page">
-  <p class="kicker"><span class="chip gold">제002호</span><span class="chip">1주차 · 화</span><span class="chip">진입 단계</span></p>
+  <p class="meta">제002호 · 1주차 화요일 · 진입 단계</p>
   <h2>재건축진단 — 실시 기한 · 요청 요건 · 노후계획도시 특례</h2>
   <dl class="qa">
     <dt>쟁점</dt><dd>재건축진단의 실시 기한과 요청 주체</dd>
@@ -254,8 +254,8 @@
 
 <!-- ================= 제003호 ================= -->
 <section class="page">
-  <p class="kicker"><span class="chip gold">제003호</span><span class="chip">1주차 · 수</span><span class="chip">진입 단계</span></p>
-  <h2>조합설립 동의율 — 재건축 100분의 70 · 재개발 4분의 3 · 소규모주택정비 유형별 기준</h2>
+  <p class="meta">제003호 · 1주차 수요일 · 진입 단계</p>
+  <h2>조합설립 동의율 — 재건축 100분의 70&nbsp;· 재개발 4분의 3&nbsp;· 소규모주택정비 유형별 기준</h2>
   <dl class="qa">
     <dt>쟁점</dt><dd>사업방식별 조합설립 동의율과 동의서 효력 요건</dd>
     <dt>결론</dt><dd class="answer">재건축: 전체 구분소유자 100분의 70 이상 + 토지면적 100분의 70 이상 + 각 동별 과반수.
@@ -291,7 +291,7 @@
 
 <!-- ================= 제004호 ================= -->
 <section class="page">
-  <p class="kicker"><span class="chip gold">제004호</span><span class="chip">1주차 · 목</span><span class="chip">진입 단계</span></p>
+  <p class="meta">제004호 · 1주차 목요일 · 진입 단계</p>
   <h2>구역 지정 — 정비구역 · 특별정비구역 · 재정비촉진지구 지정 효과 대조</h2>
   <dl class="qa">
     <dt>쟁점</dt><dd>세 가지 구역의 지정권자 · 심의 · 특례 차이</dd>
@@ -326,7 +326,7 @@
 
 <!-- ================= 제005호 ================= -->
 <section class="page">
-  <p class="kicker"><span class="chip gold">제005호</span><span class="chip">1주차 · 금</span><span class="chip">진입 단계</span></p>
+  <p class="meta">제005호 · 1주차 금요일 · 진입 단계</p>
   <h2>구역 지정 후 관리 — 해제 기한 · 행위 제한 · 추진위원회 재승인</h2>
   <dl class="qa">
     <dt>쟁점</dt><dd>정비구역 지정 · 고시 후 조합 · 추진위원회가 관리할 기한과 제한</dd>
@@ -361,7 +361,7 @@
 
 <!-- ================= 구독 안내 · 대조 법령 ================= -->
 <section class="page info">
-  <p class="kicker"><span class="chip gold">안내</span></p>
+  <p class="meta">1주차 묶음 · 제001호 ~ 제005호</p>
   <h2>구독 안내 — 발행 방식 · 대조 법령</h2>
 
   <h3>발행 방식</h3>

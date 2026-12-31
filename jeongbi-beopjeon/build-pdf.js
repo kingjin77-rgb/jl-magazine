@@ -7,7 +7,7 @@
 // ----- 조절판 -----
 const INPUT = "print.html";                          // 원본 파일 이름
 const OUTPUT = "정비法典_매일실무_1주차.pdf";          // 만들 PDF 이름. 주차가 바뀌면 숫자만 교체
-// 글꼴: Noto Sans KR · Noto Serif KR · Roboto Mono 가 컴퓨터에 깔려 있어야 원본과 같은 모양.
+// 글꼴: Noto Sans KR · Noto Serif KR 가 컴퓨터에 깔려 있어야 원본과 같은 모양.
 //       없으면 기본 글꼴로 대체되어 줄바꿈 위치가 달라질 수 있음 (README 「글꼴 설치」 참고)
 // ----- 조절판 끝 -----
 

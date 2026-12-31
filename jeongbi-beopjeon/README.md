@@ -28,10 +28,10 @@ node build-pdf.js
 
 ### 글꼴 설치
 
-Noto Sans KR · Noto Serif KR · Roboto Mono 필요. 없는 컴퓨터에서는 아래 순서.
+Noto Sans KR · Noto Serif KR 필요. 없는 컴퓨터에서는 아래 순서.
 
 ```bash
-npm install @expo-google-fonts/noto-sans-kr @expo-google-fonts/noto-serif-kr @expo-google-fonts/roboto-mono
+npm install @expo-google-fonts/noto-sans-kr @expo-google-fonts/noto-serif-kr
 mkdir -p ~/.fonts && find node_modules/@expo-google-fonts -name "*.ttf" -exec cp {} ~/.fonts/ \;
 fc-cache -f
 ```
